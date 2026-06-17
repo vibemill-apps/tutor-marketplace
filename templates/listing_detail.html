@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+    <h2>{{ listing.title }}</h2>
+    <p class="meta">{{ listing.subject }} · {{ listing.rate }}</p>
+    {% if listing.location %}
+        <p class="meta">📍 {{ listing.location }}</p>
+    {% endif %}
+    {% if listing.time_info %}
+        <p class="meta">🕐 {{ listing.time_info }}</p>
+    {% endif %}
+    <hr>
+    <p>{{ listing.description }}</p>
+
+    {% if listing.image_file %}
+        <img src="/uploads/{{ listing.image_file }}" alt="Listing image" style="max-width:300px;margin-top:1rem;">
+    {% endif %}
+
+    <p class="meta" style="margin-top:0.5rem;">
+        Posted by {{ listing.poster.username }}
+        {% if listing.poster.is_verified_tutor %}
+            <span class="badge badge-verified">✓ Verified Tutor</span>
+        {% endif %}
+        · Status: {{ listing.status }}
+    </p>
+
+    {% if user and listing.poster_id == user.id and listing.status == 'open' %}
+        <form action="/mark_sold/{{ listing.id }}" method="POST" style="display:inline;">
+            <button class="btn" type="submit">Mark as Completed</button>
+        </form>
+    {% endif %}
+</div>
+
+{% if listing.status == 'open' %}
+    <div class="card">
+        <h3>Place a bid (in Tokens)</h3>
+        {% if user %}
+            <form action="/bid/{{ listing.id }}" method="POST">
+                <label for="amount">Bid amount (Tokens)</label>
+                <input type="number" name="amount" id="amount" min="1" required>
+                <label for="message">Message (optional)</label>
+                <textarea name="message" id="message" rows="2"></textarea>
+                <button class="btn" type="submit">Submit Bid</button>
+            </form>
+        {% else %}
+            <p><a href="/login">Log in</a> to place a bid.</p>
+        {% endif %}
+    </div>
+{% endif %}
+
+<div class="card">
+    <h3>Bids ({{ bids|length }})</h3>
+    {% if bids %}
+        {% for bid in bids %}
+            <div style="border:1px solid #ccc;padding:0.5rem;margin:0.5rem 0;">
+                <strong>{{ bid.tutor.username }}</strong> – {{ bid.amount }} Tokens
+                {% if bid.accepted %}
+                    <span class="badge" style="background:#cfc;">Accepted</span>
+                {% endif %}
+                {% if bid.message %}
+                    <p class="meta">{{ bid.message }}</p>
+                {% endif %}
+                {% if user and listing.poster_id == user.id and listing.status == 'open' and not bid.accepted %}
+                    <form action="/accept_bid/{{ bid.id }}" method="POST" style="display:inline;">
+                        <button class="btn" type="submit">Accept Bid</button>
+                    </form>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No bids yet.</p>
+    {% endif %}
+</div>
+
+{% endblock %}
