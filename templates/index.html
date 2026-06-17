@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Open Sessions</h2>
+
+<form method="GET" style="margin: 1rem 0;">
+    <label for="cat">Filter by category:</label>
+    <select name="category" id="cat" onchange="this.form.submit()">
+        <option value="">All</option>
+        {% for cat in categories %}
+            <option value="{{ cat.id }}" {% if selected_category|string == cat.id|string %}selected{% endif %}>
+                {{ cat.name }}
+            </option>
+        {% endfor %}
+    </select>
+</form>
+
+{% if listings %}
+    <div class="grid">
+    {% for listing in listings %}
+        <div class="card">
+            <strong>{{ listing.title }}</strong><br>
+            <span class="meta">{{ listing.subject }}</span><br>
+            <span class="meta">{{ listing.rate }}</span><br>
+            {% if listing.location %}
+                <span class="meta">{{ listing.location }}</span><br>
+            {% endif %}
+            {% if listing.poster.is_verified_tutor %}
+                <span class="badge badge-verified">✓ Verified Tutor</span>
+            {% endif %}
+            <br>
+            <a href="/items/{{ listing.id }}" class="btn" style="margin-top:0.5rem;">Details</a>
+        </div>
+    {% endfor %}
+    </div>
+{% else %}
+    <p>No open sessions right now. <a href="/post">Post one?</a></p>
+{% endif %}
+
+{% endblock %}
