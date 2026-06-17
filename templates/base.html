@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TutorConnect</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background: #f4f4f4;
+            color: #222;
+            line-height: 1.5;
+            padding: 1.5rem;
+        }
+        .container { max-width: 1000px; margin: 0 auto; }
+        nav {
+            background: #ddd;
+            padding: 0.75rem 1rem;
+            border: 2px solid #999;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        nav .brand {
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-decoration: none;
+            color: #222;
+        }
+        nav a { color: #222; text-decoration: underline; margin-left: 1rem; }
+        nav a:hover { background: #bbb; }
+        .flash {
+            background: #ffd;
+            border: 1px solid #ccc;
+            padding: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .btn {
+            display: inline-block;
+            background: #ddd;
+            border: 2px solid #999;
+            padding: 0.4rem 1rem;
+            font-family: inherit;
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-decoration: none;
+            color: #222;
+        }
+        .btn:hover { background: #bbb; }
+        .card {
+            background: #fff;
+            border: 2px solid #999;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .grid {
+            display: grid;
+            gap: 1rem;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        }
+        .badge {
+            background: #eee;
+            border: 1px solid #999;
+            padding: 0.2rem 0.5rem;
+            font-size: 0.75rem;
+        }
+        .badge-verified {
+            background: #cfc;
+            border-color: #494;
+        }
+        .meta { font-size: 0.85rem; color: #555; }
+        hr { border: 1px solid #ccc; margin: 1rem 0; }
+        input, textarea, select {
+            font-family: inherit;
+            border: 2px solid #999;
+            padding: 0.4rem;
+            width: 100%;
+            margin-bottom: 0.6rem;
+        }
+        label { font-weight: bold; display: block; margin-top: 0.5rem; }
+        img { max-width: 100%; height: auto; border: 2px solid #999; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <a href="/" class="brand">TutorConnect</a>
+            <div>
+                {% if user %}
+                    <span>{{ user.username }} ({{ user.tokens }} Tokens)</span>
+                    <a href="/profile">Profile</a>
+                    <a href="/post">+ New</a>
+                    <a href="/logout">Logout</a>
+                {% else %}
+                    <a href="/login">Login</a>
+                    <a href="/post">+ New</a>
+                {% endif %}
+            </div>
+        </nav>
+
+        {% for msg in get_flashed_messages() %}
+            <div class="flash">{{ msg }}</div>
+        {% endfor %}
+
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
