@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>{{ user.username }}'s Profile</h2>
+
+<p>Tokens: <strong>{{ user.tokens }}</strong></p>
+
+<p>
+    Tutor verification status:
+    {% if user.is_verified_tutor %}
+        <span class="badge badge-verified">✓ Verified</span>
+    {% else %}
+        <span class="badge">Not verified</span>
+    {% endif %}
+</p>
+
+{% if user.is_verified_tutor == false %}
+    <hr>
+    <h3>Become a Verified Tutor</h3>
+    <p class="meta">Upload a screenshot of your transcript or a tutoring credential (PNG/JPG). This simulates a verification process.</p>
+    <form action="/verify" method="POST" enctype="multipart/form-data">
+        <input type="file" name="transcript" accept="image/png,image/jpeg" required>
+        <button class="btn" type="submit">Upload for Verification</button>
+    </form>
+{% endif %}
+
+<hr>
+
+<h3>My Listings</h3>
+{% set my_listings = user.listings %}
+{% if my_listings %}
+    {% for listing in my_listings %}
+        <div class="card">
+            <a href="/items/{{ listing.id }}"><strong>{{ listing.title }}</strong></a>
+            <span class="meta">{{ listing.status }}</span>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No listings yet.</p>
+{% endif %}
+
+{% endblock %}
